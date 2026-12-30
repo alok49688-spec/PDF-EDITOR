@@ -1,0 +1,31 @@
+{
+  "name": "shukla-pdf-editor",
+  "version": "1.0.0",
+  "description": "Shukla PDF Editor - offline Windows desktop PDF editor",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "dependencies": {
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "4.10.38"
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.shukla.pdfeditor",
+    "productName": "Shukla PDF Editor",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "src/**/*", "node_modules/**/*", "package.json"],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }] },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
